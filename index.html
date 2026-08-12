@@ -14,13 +14,17 @@
   <body>
     <header>
       <nav class="nav-bar">
-        <div class="logo">Ciné<span>Match</span></div>
+        <div class="logo">
+          <a href="index.html">Ciné<span>Match</span></a>
+        </div>
         <div class="bar-rech">
-          <input id="rech-input" placeholder="Chercher un film…" />
+          <input id="rech-input" placeholder="Rechercher un film" />
+
+          <ion-icon name="search-outline" id="btn-rech"></ion-icon>
         </div>
         <button class="fav-btn" id="favToggleBtn">
-          <span class="heart"><ion-icon name="heart-outline"></ion-icon></span>
-          <span id="favLabel">Mes favoris (0)</span>
+          <span class="heart"><ion-icon name="heart"></ion-icon></span>
+          <span id="favLabelMain">Mes favoris (0)</span>
         </button>
       </nav>
     </header>
@@ -29,35 +33,43 @@
       <h1>Le meilleur du cinéma en illimité et sans coupure.</h1>
     </section>
 
+    <section class="favorites-section hidden" id="favoritesSection">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Section dédiée</div>
+          <h2>Mes favoris</h2>
+        </div>
+        <div class="favorites-meta">
+          <span id="favoritesCount">0 film</span>
+        </div>
+      </div>
+      <div class="favorites-grid" id="favoritesGrid"></div>
+    </section>
+
     <section class="onglets">
       <span class="onglet active" data-onglet="tendances">Tendances</span>
       <span class="onglet" data-onglet="populaires">Populaires</span>
       <span class="onglet" data-onglet="notes">Mieux notés</span>
-      <span class="onglet" data-onglet="avenir">À venir</span>
-      <span class="onglet" data-onglet="favoris">Mes favoris</span>
     </section>
 
     <div class="grid" id="grid"></div>
 
-    <section class="modal-overlay" id="modalOverlay">
-      <div class="modal">
-        <div class="modal-poster" id="modalPoster"></div>
-        <div class="modal-body">
-          <span class="close" id="modalClose">✕</span>
-          <h2 id="modalTitle"></h2>
-          <div class="genres" id="modalGenres"></div>
-          <p class="overview" id="modalOverview"></p>
+    <section class="fenetre-overlay" id="fenetreOverlay">
+      <div class="fenetre">
+        <div class="fenetre-poster" id="fenetrePoster"></div>
+        <div class="fenetre-body">
+          <span class="close" id="fenetreClose">✕</span>
+          <h2 id="fenetreTitle"></h2>
+          <div class="genres" id="fenetreGenres"></div>
+          <p class="descrip" id="fenetreDescrip"></p>
           <div class="actions">
-            <button class="heart-btn" id="modalHeart">
+            <button class="heart-btn" id="fenetreHeart">
               <span class="heart"
                 ><ion-icon name="heart-outline"></ion-icon
               ></span>
-              <span id="favLabel">Ajouter mes favoris</span>
+              <span id="fenetreFavLabel">Ajouter mes favoris</span>
             </button>
-            <span
-              style="font-size: 12px; color: var(--muted)"
-              id="modalNote"
-            ></span>
+            <span id="fenetreNote"></span>
           </div>
         </div>
       </div>
